@@ -1,0 +1,31 @@
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):
+        self.val = int(x)
+        self.next = next
+        self.random = random
+"""
+
+class Solution:
+    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
+        
+        oldToNew = {None:None}
+
+        #make
+        curr = head
+        while curr:
+            copy = Node(curr.val)
+            oldToNew[curr] = copy
+            curr = curr.next
+
+        #pointers
+        curr = head
+        while curr:
+            copy = oldToNew[curr]
+            copy.random = oldToNew[curr.random]
+            copy.next = oldToNew[curr.next]
+            curr = curr.next
+        
+
+        return oldToNew[head]
